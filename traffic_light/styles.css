@@ -1,0 +1,81 @@
+/* Центрируем всё на странице */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: sans-serif;
+}
+
+/* Корпус светофора */
+.rectangle {
+    width: 120px;
+    height: 320px;
+    background-color: #333; /* Темно-серый корпус */
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3), 
+                inset 0 0 15px rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border: 4px solid #222;
+}
+
+/* Общие стили для ламп */
+.round-red, .round-yellow, .round-green {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #1a1a1a; /* Цвет выключенной лампы */
+    border: 5px solid #222;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.5);
+    transition: background-color 0.3s, box-shadow 0.3s;
+    color: transparent; /* Скрываем точки из HTML */
+    overflow: hidden;
+}
+
+/* Блок с кнопками */
+[switchers] {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+/* Стили кнопок */
+button {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: scale(0.9);
+}
+
+/* Цвета кнопок */
+.red-btn { background-color: #ff3b30; }
+.yellow-btn { background-color: #ffcc00; }
+.green-btn { background-color: #4cd964; }
+.black-btn { background-color: #000;}
+
+.message {
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideIn 0.3s ease-out;
+}

@@ -1,0 +1,140 @@
+/* Общие стили страницы */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+/* Контейнер для ввода задачи */
+.todo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* Поле ввода */
+#input {
+    width: 300px;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#input:focus {
+    border-color: #0078d4;
+}
+
+/* Кнопка создания */
+#create_button {
+    margin-left: 10px;
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0078d4;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#create_button:hover {
+    background-color: #005fa3;
+}
+
+/* Контейнер для списка дел */
+#todo_list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Один блок задачи */
+.block_text {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Текст задачи */
+.block_text h3 {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Зачеркнутый текст (выполненная задача) */
+.toggle {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* Контейнер для кнопок */
+.div_button {
+    display: flex;
+    gap: 8px;
+}
+
+/* Общий стиль кнопок */
+.delete_button,
+.edit_button {
+    padding: 6px 10px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #fff;
+    transition: background-color 0.2s;
+}
+
+/* Цвета кнопок */
+.delete_button {
+    background-color: #d9534f;
+}
+
+.delete_button:hover {
+    background-color: #b52b27;
+}
+
+.edit_button {
+    background-color: #5cb85c;
+}
+
+.edit_button:hover {
+    background-color: #449d44;
+}
+
+/* Для возможных постов блога */
+#blog-posts {
+    margin-top: 40px;
+}
+
+#blog-posts article {
+    background-color: #ffffff;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+#blog-posts article h2 {
+    margin: 0 0 10px;
+    color: #0078d4;
+}
+
+#blog-posts article p {
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+}

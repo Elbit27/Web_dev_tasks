@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Починка контекста (this)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="exercise-container">
+    <header>
+        <h2>🧩 Починка контекста (this)</h2>
+        <p><strong>Задача:</strong> У нас есть объект user... Перетащи правильный метод в поле [ drop ].</p>
+    </header>
+
+    <div class="code-editor">
+        <pre>
+const user = {
+    name: "Иван",
+    sayHi() {
+        console.log(`Привет, ${this.name}`);
+    }
+};
+
+setTimeout(<span class="drop-zone" id="drop-zone">сбрось сюда</span>, 1000);
+        </pre>
+    </div>
+
+    <div class="options-container" id="options">
+        <div class="option" draggable="true" data-correct="false">user.sayHi</div>
+        <div class="option" draggable="true" data-correct="false">user.sayHi()</div>
+        <div class="option" draggable="true" data-correct="true">user.sayHi.bind(user)</div>
+        <div class="option" draggable="true" data-correct="true">() => user.sayHi()</div>
+        <div class="option" draggable="true" data-correct="false">user.sayHi.call(user)</div>
+    </div>
+
+    <div class="footer-btns">
+        <button class="btn check-btn" onclick="checkResult()">Проверить решение</button>
+        <button class="btn reset-btn" onclick="resetAll()">🔄 Сбросить</button>
+    </div>
+    <p class="hint">*Подсказка: только 2 варианта вернут контекст правильно</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

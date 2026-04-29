@@ -1,0 +1,66 @@
+body {
+    background-color: #7a58b6;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.exercise-container {
+    background: white;
+    width: 700px;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.code-editor {
+    background: #282a36;
+    color: #f8f8f2;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: 'Courier New', monospace;
+    margin: 20px 0;
+}
+
+.drop-zone {
+    border: 2px dashed #ff79c6;
+    padding: 2px 10px;
+    border-radius: 5px;
+    color: #6272a4;
+    transition: all 0.3s;
+}
+
+.drop-zone.hover { background: rgba(255, 121, 198, 0.2); }
+.drop-zone.filled { border-style: solid; color: #50fa7b; }
+
+.options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.option {
+    background: #bd93f9;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: grab;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.check-btn { background: #50fa7b; color: #282a36; }
+.reset-btn { background: #ff5555; color: white; margin-left: 10px; }
+
+.hint { font-size: 12px; color: #666; text-align: center; }

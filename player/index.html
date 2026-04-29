@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Слайдер-плеер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="player-card">
+        <!-- Верхняя часть с обложкой и названием -->
+        <div class="hero-section">
+            <img src="images/raye.jpeg" alt="Cover" class="cover-image">
+            <div class="text-overlay">
+                <h1>Городской закат</h1>
+                <p>Романтика Большого Города</p>
+            </div>
+        </div>
+
+        <div class="controls-container">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="dots-container"></div>
+            </div>
+
+            <div class="main-controls">
+                <button class="btn-round prev-btn">◀◀</button>
+                <button class="btn-round next-btn">▶▶</button>
+                
+                <div class="extra-settings">
+                    <label>
+                        <input type="checkbox" class="autoplay-trigger" checked> 
+                        Автовоспроизведение
+                    </label>
+                    <label>
+                        <input type="checkbox" class="loop-trigger" checked> 
+                        Зацикливание
+                    </label>
+                    <div class="speed-control">
+                        <span>Скорость:</span>
+                        <input type="range" class="speed-slider" min="0.5" max="5" step="0.1" value="1">
+                        <span class="speed-value">1.0x</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Миниатюры (плейлист) -->
+        <div class="playlist-thumbnails">
+            <img src="images/raye.jpeg" class="thumb">
+            <img src="images/_.jpeg" class="thumb active">
+            <img src="images/__.jpeg" class="thumb">
+            <img src="images/dog.jpeg" class="thumb">
+            <img src="images/cat.jpeg" class="thumb">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
