@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro — Система управления задачами</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body>
+<header class="main-header">
+    <div class="header-content">
+        <div class="logo">
+            <i class="bi bi-check2-all"></i> TaskMaster <span>Pro</span>
+        </div>
+        <button id="theme-toggle" class="btn-theme-header">
+            <i class="bi bi-moon-stars"></i> Сменить тему
+        </button>
+    </div>
+</header>
+
+<div class="container">
+    <aside class="sidebar">
+
+
+        <div class="card">
+            <h3>Статистика</h3>
+            <div class="stats-grid">
+                <div class="stat-item"><span id="total-count">0</span><p>Всего</p></div>
+                <div class="stat-item"><span id="done-count">0</span><p>Готово</p></div>
+                <div class="stat-item"><span id="active-count">0</span><p>В работе</p></div>
+                <div class="stat-item"><span id="overdue-count">0</span><p>Просроченных</p></div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar"><div id="progress-fill"></div></div>
+                <small>Выполнено: <span id="percent-text">0%</span></small>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Категории</h3>
+            <ul class="categories-list" id="filter-list">
+                <li class="active" data-cat="all">
+                    <span><i class="bi bi-collection"></i> Все категории</span>
+                    <span class="cat-count">0</span>
+                </li>
+                <li data-cat="Работа">
+                    <span><i class="bi bi-briefcase"></i> Работа</span>
+                    <span class="cat-count">0</span>
+                </li>
+                <li data-cat="Здоровье">
+                    <span><i class="bi bi-heart-pulse"></i> Здоровье</span>
+                    <span class="cat-count">0</span>
+                </li>
+                <li data-cat="Личное">
+                    <span><i class="bi bi-person"></i> Личное</span>
+                    <span class="cat-count">0</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card filter-card">
+            <h3>Фильтры</h3>
+            <div class="filter-group">
+                <!-- Поиск -->
+                <div class="search-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="search-input" placeholder="Поиск задач...">
+                </div>
+                
+                <!-- Приоритет -->
+                <select id="filter-priority">
+                    <option value="all">Все приоритеты</option>
+                    <option value="Высокий">🔴 Высокий</option>
+                    <option value="Средний">🟡 Средний</option>
+                    <option value="Низкий">🟢 Низкий</option>
+                </select>
+
+                <!-- Статус -->
+                <select id="filter-status">
+                    <option value="all">Все статусы</option>
+                    <option value="active">В работе</option>
+                    <option value="completed">Завершено</option>
+                    <option value="overdue">Просрочено</option>
+                </select>
+
+                <button class="btn-reset" onclick="resetFilters()">Сбросить фильтры</button>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+        <div class="card task-form">
+            <h3>+ Новая задача</h3>
+            <input type="text" id="task-title" placeholder="Название задачи...">
+            <textarea id="task-desc" placeholder="Описание (необязательно)"></textarea>
+            <div class="form-row">
+                <select id="task-priority">
+                    <option value="Высокий">Высокий приоритет</option>
+                    <option value="Средний">Средний приоритет</option>
+                    <option value="Низкий">Низкий приоритет</option>
+                </select>
+                <input type="date" id="task-date">
+                <select id="task-category">
+                    <option value="Работа">Работа</option>
+                    <option value="Здоровье">Здоровье</option>
+                    <option value="Личное">Личное</option>
+                </select>
+            </div>
+            <button class="btn-add" onclick="addTask()">Добавить задачу</button>
+        </div>
+
+        <div class="card task-list-container">
+            <div class="task-list-header">
+                <h3>Мои задачи</h3>
+                <div class="sort-wrapper">
+                    <label for="task-sort">Сортировать:</label>
+                    <select id="task-sort" onchange="renderTasks()">
+                        <option value="newest">Сначала новые</option>
+                        <option value="oldest">Сначала старые</option>
+                        <option value="priority">По приоритету</option>
+                    </select>
+                </div>
+            </div>
+            <div id="tasks-wrapper">
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="task-modal" class="modal">
+    <div class="modal-content card">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title"></h2>
+        <hr>
+        <div class="modal-body">
+            <p><strong><i class="bi bi-info-circle"></i> Описание:</strong> <span id="modal-desc"></span></p>
+            <p><strong><i class="bi bi-calendar-event"></i> Дедлайн:</strong> <span id="modal-date"></span></p>
+            <p><strong><i class="bi bi-tag"></i> Категория:</strong> <span id="modal-cat"></span></p>
+            <p><strong><i class="bi bi-flag"></i> Приоритет:</strong> <span id="modal-priority"></span></p>
+            <p><strong><i class="bi bi-check-circle"></i> Статус:</strong> <span id="modal-status"></span></p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

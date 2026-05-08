@@ -1,0 +1,543 @@
+/* Основные переменные для светлой темы */
+:root {
+    --bg-body: #f4f7f9;
+    --bg-card: #ffffff;
+    --text-main: #333333;
+    --text-sub: #777777;
+    --border: #eeeeee;
+    --primary: #5e5ce6;
+    --primary-hover: #4a49c1;
+    --accent-bg: #f8f9ff;
+    --danger: #ff5c5c;
+}
+
+/* Переменные для темной темы */
+[data-theme="dark"] {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-sub: #a0a0a0;
+    --border: #333333;
+    --primary: #7d7aff;
+    --primary-hover: #9492ff;
+    --accent-bg: #252525;
+    --danger: #ff6b6b;
+}
+
+/* Общие стили */
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    width: 1100px;
+    max-width: 100%;
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+}
+
+h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* Сайдбар */
+.sidebar {
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.btn-theme {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-theme:hover {
+    background: var(--primary-hover);
+}
+
+/* Статистика */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    background: var(--accent-bg);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-item span {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.stat-item p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.progress-bar {
+    background: var(--border);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+#progress-fill {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* Категории */
+.categories-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.categories-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    transition: 0.2s;
+}
+
+.categories-list li i {
+    margin-right: 10px;
+}
+
+.categories-list li:hover {
+    background: var(--accent-bg);
+}
+
+.categories-list li.active {
+    background: var(--primary);
+    color: white;
+}
+
+.categories-list li.active i {
+    color: white;
+}
+
+.cat-count {
+    background: rgba(0,0,0,0.05);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+[data-theme="dark"] .cat-count {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Основной контент и форма */
+.main-content {
+    flex-grow: 1;
+}
+
+.task-form input, 
+.task-form textarea, 
+.task-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    box-sizing: border-box;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.form-row * {
+    margin-bottom: 0 !important;
+}
+
+.btn-add {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Список задач */
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    transition: 0.2s;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.task-text {
+    flex-grow: 1;
+}
+
+.task-text strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.task-text span {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+.completed strong {
+    text-decoration: line-through;
+    color: var(--text-sub);
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    opacity: 0.6;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+
+/* Настройки хедера */
+.main-header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+    margin-bottom: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.header-content {
+    width: 1100px;
+    max-width: 95%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+/* Кнопка смены темы в хедере */
+.btn-theme-header {
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.btn-theme-header:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-theme-header i {
+    font-size: 1.1rem;
+}
+
+/* Центрируем основной контейнер под хедер */
+body {
+    display: block; /* Убираем flex с body, чтобы хедер был сверху */
+    padding-top: 0;
+}
+
+.container {
+    margin: 0 auto; /* Центрируем контейнер */
+}
+
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.update-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: 0.2s;
+}
+
+.update-btn:hover {
+    transform: scale(1.2);
+}
+
+
+/* Класс, который мы добавим в JS для просроченных задач */
+.task-item.overdue {
+    border-left: 5px solid var(--danger);
+    background: rgba(255, 92, 92, 0.05);
+}
+
+.task-item.overdue strong {
+    color: var(--danger);
+}
+
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Общий стиль для всех полей в фильтре */
+.filter-group input, 
+.filter-group select {
+    width: 100%; /* Занимает всю ширину контейнера */
+    box-sizing: border-box; /* Важно: включает padding в общую ширину */
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-size: 14px;
+    outline: none;
+}
+
+/* Позиционирование лупы внутри */
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-wrapper i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-sub);
+    pointer-events: none; /* Чтобы клик проходил сквозь иконку в поле ввода */
+}
+
+.search-wrapper input {
+    padding-left: 35px !important; /* Отступ под иконку */
+}
+
+/* Убираем лишние отступы у селектов для лаконичности */
+.filter-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='12' height='12' fill='%23777' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 30px;
+}
+
+.btn-reset {
+    width: 100%;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-reset:hover {
+    background: #c0392b;
+}
+
+
+.task-list-header {
+    display: flex;
+    justify-content: space-between; /* Заголовок слева, сортировка справа */
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.task-list-header h3 {
+    margin-bottom: 0; /* Убираем нижний отступ, чтобы центрировалось с селектом */
+}
+
+.sort-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-wrapper label {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+.sort-wrapper select {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-body);
+    color: var(--text-main);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.task-list-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;  
+    margin-bottom: 20px;         
+}
+
+.task-list-header h3 {
+    margin: 0;                 
+}
+
+.sort-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sort-wrapper label {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+
+/*----------------------------Модальное окно-----------------------------*/
+.modal {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px); /* Размытие фона */
+}
+
+.modal-content {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    max-width: 90%;
+    padding: 30px !important;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translate(-50%, -70%); opacity: 0; }
+    to { transform: translate(-50%, -50%); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--text-sub);
+}
+
+.modal-body p {
+    margin: 15px 0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.modal-body strong {
+    color: var(--primary);
+    display: inline-block;
+    width: 120px;
+}
+
+.task-text { cursor: pointer; } /* Чтобы было понятно, что можно кликнуть */
